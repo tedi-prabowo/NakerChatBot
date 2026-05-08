@@ -1,0 +1,152 @@
+/* Definisi Variabel Warna untuk Dark Mode Profesional */
+:root {
+  --bg-color: #131314;           /* Latar belakang utama (lebih gelap/Gemini style) */
+  --container-bg: #1e1f20;       /* Latar belakang area chat */
+  --text-primary: #e3e3e3;       /* Warna teks utama */
+  --text-secondary: #c4c7c5;     /* Warna teks pendukung */
+  --user-msg-bg: #2b2d31;        /* Gelembung chat user */
+  --accent-blue: #8ab4f8;        /* Warna biru aksen untuk link/tombol */
+  --input-bg: #1e1f20;           /* Latar belakang input bar */
+  --border-color: #444746;       /* Warna garis pembatas */
+  --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  transition: background-color 0.3s ease;
+}
+
+.container {
+  width: 100%;
+  max-width: 850px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Judul yang lebih elegan */
+h1 {
+  font-weight: 500;
+  font-size: 1.4rem;
+  color: var(--text-primary);
+  text-align: center;
+  margin-bottom: 30px;
+  letter-spacing: 0.5px;
+}
+
+#chat-box {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px; /* Jarak antar pesan lebih renggang agar profesional */
+  padding: 10px 20px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color) transparent;
+}
+
+/* Styling Pesan */
+.message {
+  max-width: 85%;
+  line-height: 1.7;
+  font-size: 15.5px;
+  word-wrap: break-word;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Pesan User: Menggunakan gelembung dengan kontras lembut */
+.message.user {
+  align-self: flex-end;
+  background-color: var(--user-msg-bg);
+  padding: 12px 20px;
+  border-radius: 22px;
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+/* Pesan Bot: Tanpa gelembung, teks langsung (Clean Look) */
+.message.bot {
+  align-self: flex-start;
+  background-color: transparent;
+  width: 100%;
+  color: var(--text-primary);
+}
+
+/* Markdown Styling dalam Dark Mode */
+.message.bot strong { color: var(--accent-blue); font-weight: 600; }
+.message.bot p { margin: 0 0 12px 0; }
+.message.bot ul, .message.bot ol { padding-left: 20px; margin-bottom: 12px; color: var(--text-secondary); }
+.message.bot li { margin-bottom: 8px; }
+.message.bot h3 { color: var(--text-primary); margin: 20px 0 10px 0; font-size: 1.2rem; }
+
+/* Code blocks yang profesional */
+.message.bot code { 
+  background: #282a2d; 
+  padding: 3px 6px; 
+  border-radius: 6px; 
+  font-family: 'Consolas', monospace;
+  font-size: 0.9em;
+  color: #ffab91;
+}
+
+/* Input Area: Floating Bar Style */
+form {
+  display: flex;
+  align-items: center;
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 28px;
+  padding: 6px 18px;
+  margin: 20px 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  transition: border-color 0.2s;
+}
+
+form:focus-within {
+  border-color: var(--accent-blue);
+}
+
+input[type="text"] {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 12px;
+  outline: none;
+  font-size: 16px;
+  color: var(--text-primary);
+}
+
+input::placeholder {
+  color: #80868b;
+}
+
+button {
+  background: transparent;
+  border: none;
+  color: var(--accent-blue);
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  padding: 8px 12px;
+  transition: opacity 0.2s;
+}
+
+button:hover {
+  opacity: 0.8;
+}
+
+/* Scrollbar Styling untuk Chrome/Edge/Safari */
+#chat-box::-webkit-scrollbar { width: 6px; }
+#chat-box::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 10px; }
